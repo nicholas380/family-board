@@ -1,0 +1,106 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "family board",
+      "intents": [
+        {
+          "name": "CaptureIntent",
+          "slots": [
+            {
+              "name": "request",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "add {request}",
+            "please add {request}",
+            "we need {request}",
+            "we need to {request}",
+            "I need {request}",
+            "I need to {request}",
+            "remind us {request}",
+            "remind me {request}",
+            "remember {request}",
+            "don't forget {request}",
+            "put {request}",
+            "get {request}",
+            "to {request}"
+          ]
+        },
+        {
+          "name": "BuyIntent",
+          "slots": [
+            {
+              "name": "request",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "buy {request}",
+            "we're out of {request}",
+            "we've run out of {request}"
+          ]
+        },
+        {
+          "name": "BookIntent",
+          "slots": [
+            {
+              "name": "request",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "book {request}"
+          ]
+        },
+        {
+          "name": "SortOutIntent",
+          "slots": [
+            {
+              "name": "request",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "sort out {request}",
+            "organise {request}",
+            "arrange {request}"
+          ]
+        },
+        {
+          "name": "AMAZON.YesIntent",
+          "samples": ["ok", "okay", "yes please", "go ahead"]
+        },
+        {
+          "name": "AMAZON.NoIntent",
+          "samples": [
+            "that's all",
+            "that's everything",
+            "nothing else"
+          ]
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        }
+      ],
+      "types": []
+    }
+  }
+}

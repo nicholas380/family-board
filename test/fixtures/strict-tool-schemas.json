@@ -1,0 +1,446 @@
+{
+  "record_capture": {
+    "name": "record_capture",
+    "description": "d",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "events",
+        "tasks",
+        "summary",
+        "informationOnly"
+      ],
+      "properties": {
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "date",
+              "lastDate",
+              "startTime",
+              "endTime",
+              "location",
+              "about",
+              "details",
+              "inferred",
+              "assumed"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string",
+                "description": "YYYY-MM-DD: the first day"
+              },
+              "lastDate": {
+                "type": "string",
+                "description": "YYYY-MM-DD: the last day it is still happening, only when it covers several days (endTime is on this day); otherwise \"\""
+              },
+              "startTime": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "HH:MM 24-hour, or null for an all-day event"
+              },
+              "endTime": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "HH:MM 24-hour, or null"
+              },
+              "location": {
+                "type": "string",
+                "description": "Venue, if stated, or \"\" if none"
+              },
+              "about": {
+                "type": "string",
+                "description": "First name of who it's about, or \"\" if none"
+              },
+              "details": {
+                "type": "string"
+              },
+              "inferred": {
+                "type": "boolean",
+                "description": "false if the person asked for this; true if you added it yourself"
+              },
+              "assumed": {
+                "type": "string",
+                "description": "What you had to guess (a time without am/pm, a missing date), in a few words, or \"\" if none"
+              }
+            }
+          }
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "dueDate",
+              "project",
+              "about",
+              "assignee",
+              "notes",
+              "inferred",
+              "assumed",
+              "rule",
+              "forEvent"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "dueDate": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "YYYY-MM-DD, or null"
+              },
+              "project": {
+                "type": "string",
+                "enum": [
+                  "Home",
+                  "Kids",
+                  "Admin",
+                  "Shopping"
+                ]
+              },
+              "about": {
+                "type": "string",
+                "description": "First name of who it's about, or \"\" if none"
+              },
+              "assignee": {
+                "type": "string",
+                "description": "First name of who should do it, if said, or \"\" if none"
+              },
+              "notes": {
+                "type": "string"
+              },
+              "inferred": {
+                "type": "boolean",
+                "description": "false if the person asked for this; true if you added it yourself"
+              },
+              "assumed": {
+                "type": "string",
+                "description": "What you had to guess, in a few words, or \"\" if none"
+              },
+              "rule": {
+                "type": "string",
+                "description": "For a prep task whose timing comes from a lead time in the rules document: that rule, in a few words, or \"\" if none"
+              },
+              "forEvent": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "For a prep task: the position (from 0) in events of the event it prepares for; otherwise null"
+              }
+            }
+          }
+        },
+        "summary": {
+          "type": "string"
+        },
+        "informationOnly": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "record_extraction": {
+    "name": "record_extraction",
+    "description": "d",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "events",
+        "tasks",
+        "summary",
+        "informationOnly",
+        "updates",
+        "cancellations"
+      ],
+      "properties": {
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "date",
+              "lastDate",
+              "startTime",
+              "endTime",
+              "location",
+              "about",
+              "details",
+              "inferred",
+              "assumed",
+              "forEvent",
+              "forRef"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string",
+                "description": "YYYY-MM-DD: the first day"
+              },
+              "lastDate": {
+                "type": "string",
+                "description": "YYYY-MM-DD: the last day it is still happening, only when it covers several days (endTime is on this day); otherwise \"\""
+              },
+              "startTime": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "HH:MM 24-hour, or null for an all-day event"
+              },
+              "endTime": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "HH:MM 24-hour, or null"
+              },
+              "location": {
+                "type": "string",
+                "description": "Venue, if stated, or \"\" if none"
+              },
+              "about": {
+                "type": "string",
+                "description": "First name of who it's about, or \"\" if none"
+              },
+              "details": {
+                "type": "string"
+              },
+              "inferred": {
+                "type": "boolean",
+                "description": "false if the person asked for this; true if you added it yourself"
+              },
+              "assumed": {
+                "type": "string",
+                "description": "What you had to guess (a time without am/pm, a missing date), in a few words, or \"\" if none"
+              },
+              "forEvent": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "For a routine change at a set time (later pick-up, early finish, earlier drop-off): the position (from 0) in events of the event it changes; otherwise null"
+              },
+              "forRef": {
+                "type": "string",
+                "description": "The same, for an event already on the board: its ref, exactly as listed (E1...), or \"\" if none"
+              }
+            }
+          }
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "dueDate",
+              "project",
+              "about",
+              "assignee",
+              "notes",
+              "inferred",
+              "assumed",
+              "rule",
+              "forEvent"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "dueDate": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "YYYY-MM-DD, or null"
+              },
+              "project": {
+                "type": "string",
+                "enum": [
+                  "Home",
+                  "Kids",
+                  "Admin",
+                  "Shopping"
+                ]
+              },
+              "about": {
+                "type": "string",
+                "description": "First name of who it's about, or \"\" if none"
+              },
+              "assignee": {
+                "type": "string",
+                "description": "First name of who should do it, if said, or \"\" if none"
+              },
+              "notes": {
+                "type": "string"
+              },
+              "inferred": {
+                "type": "boolean",
+                "description": "false if the person asked for this; true if you added it yourself"
+              },
+              "assumed": {
+                "type": "string",
+                "description": "What you had to guess, in a few words, or \"\" if none"
+              },
+              "rule": {
+                "type": "string",
+                "description": "For a prep task whose timing comes from a lead time in the rules document: that rule, in a few words, or \"\" if none"
+              },
+              "forEvent": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "For a prep task: the position (from 0) in events of the event it prepares for; otherwise null"
+              }
+            }
+          }
+        },
+        "summary": {
+          "type": "string"
+        },
+        "informationOnly": {
+          "type": "boolean"
+        },
+        "updates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ref",
+              "changes",
+              "reason"
+            ],
+            "properties": {
+              "ref": {
+                "type": "string",
+                "description": "The ref of an existing item, exactly as listed (E1, T2...)"
+              },
+              "changes": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "Only the fields that change. Null means leave as it is.",
+                "required": [
+                  "title",
+                  "date",
+                  "startTime",
+                  "endTime",
+                  "location",
+                  "details",
+                  "moreDetails",
+                  "dueDate"
+                ],
+                "properties": {
+                  "title": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "New title, or null"
+                  },
+                  "date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Events: new YYYY-MM-DD, or null"
+                  },
+                  "startTime": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Events: new HH:MM, or null"
+                  },
+                  "endTime": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Events: new HH:MM, or null"
+                  },
+                  "location": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Events: new venue, or null"
+                  },
+                  "details": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Events: details to replace the old ones when the old ones are now wrong, or null"
+                  },
+                  "moreDetails": {
+                    "type": "string",
+                    "description": "Events: new facts to add alongside the details already there (uniform, cost, what to bring), or \"\" if none"
+                  },
+                  "dueDate": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Tasks: new YYYY-MM-DD, or null"
+                  }
+                }
+              },
+              "reason": {
+                "type": "string",
+                "description": "One line: what the email or file says changed"
+              }
+            }
+          }
+        },
+        "cancellations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ref",
+              "reason"
+            ],
+            "properties": {
+              "ref": {
+                "type": "string",
+                "description": "The ref of an existing item, exactly as listed (E1, T2...)"
+              },
+              "reason": {
+                "type": "string",
+                "description": "One line: what the email or file says"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+# Google service account keys: these must never be committed
+*-service-account*.json
+credentials*.json
+
+# Local rules copies for try-capture (family details)
+.local/

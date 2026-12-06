@@ -1,0 +1,23 @@
+<!-- The board's default house (#231): generic line art, one colour, every moment's spot marked, no horse. See docs/house-drawing.md. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 138.2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+<g id="house">
+<path d="M40 60L40 137.6M250 60L250 137.6M30 60L260 60M30 60L75 18M215 18L260 60"/>
+<path d="M60 32L60 4L72 4L72 20.8M58.5 4L73.5 4M218 20.8L218 4L230 4L230 32M216.5 4L231.5 4"/>
+<path d="M137 137.6L137 112Q145 103 153 112L153 137.6M149.5 125.5L149.5 125.6M133 137.6L157 137.6"/>
+<path d="M62 100L88 100L88 122L62 122ZM75 100L75 122M62 111L88 111M60 122L90 122"/>
+<path d="M202 100L228 100L228 122L202 122ZM215 100L215 122M202 111L228 111M200 122L230 122"/>
+<path d="M62 70L88 70L88 88L62 88ZM75 70L75 88M60 88L90 88"/>
+<path d="M132 72L158 72L158 88L132 88ZM145 72L145 88M130 88L160 88"/>
+<path d="M202 70L228 70L228 88L202 88ZM215 70L215 88M200 88L230 88"/>
+<path d="M4 137.6C4 129 10 124 17 126C21 120 30 121 32 128C36 129 37 134 36 137.6M254 137.6C253 132 256 128 260 128C262 121 271 120 274 126C281 124 286 130 286 137.6"/>
+</g>
+<g id="roof-ridge"><path d="M75 18L139 18M151 18L215 18"/></g>
+<g id="chimney"><path d="M139 18L139 6L151 6L151 18M137.5 6L152.5 6"/></g>
+<g id="ground"><path d="M0.6 137.6L289.4 137.6"/></g>
+<g id="spot-chimney-top" data-spot="145 6"/>
+<g id="spot-left-gable" data-spot="73.5 4"/>
+<g id="spot-right-gable" data-spot="224 4"/>
+<g id="spot-ridge" data-spot="178 18"/>
+<g id="spot-courtyard" data-spot="178 137.6"/>
+<g id="spot-ground" data-spot="0 137.6"/>
+</svg>

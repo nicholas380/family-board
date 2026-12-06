@@ -1,0 +1,28 @@
+# Dependency updates. Minor and patch updates arrive grouped in one PR per
+# ecosystem; majors come one at a time so each can be checked on its own.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      timezone: Europe/London
+    open-pull-requests-limit: 5
+    ignore:
+      # The service runs on Node 22 (see the Dockerfile), so its types should match.
+      # When the Dockerfile's Node version changes, change this to that major too.
+      - dependency-name: "@types/node"
+        versions: [">=23"]
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+      timezone: Europe/London
+    open-pull-requests-limit: 5
+    groups:
+      actions-minor-and-patch:
+        update-types: [minor, patch]

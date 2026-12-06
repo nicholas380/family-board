@@ -1,0 +1,11 @@
+{
+  // The board's Preact islands: browser code, built by scripts/build-islands.ts.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "lib": ["ES2022", "DOM"],
+    "jsxImportSource": "preact"
+  },
+  "include": ["src/board/islands", "src/board/shared.ts"],
+  "exclude": []
+}

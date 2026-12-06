@@ -1,0 +1,50 @@
+{
+  "name": "family-board",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared family planner: voice, email and screenshot capture into Todoist and Google Calendar, with a wall-screen board.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run build:islands && tsx watch src/server.ts",
+    "build": "npm run build:islands && tsc -p tsconfig.json && npm run build:assets",
+    "build:islands": "tsx scripts/build-islands.ts",
+    "start": "node dist/server.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit && tsc -p tsconfig.islands.json",
+    "test": "vitest run",
+    "make-token": "tsx src/scripts/make-token.ts",
+    "make-totp": "tsx src/scripts/make-totp.ts",
+    "make-settings-sheet": "tsx src/scripts/make-settings-sheet.ts",
+    "email-retry": "tsx src/scripts/email-retry.ts",
+    "fix-calendar-text": "tsx src/scripts/fix-calendar-text.ts",
+    "reset-test-data": "tsx src/scripts/reset-test-data.ts",
+    "try-capture": "tsx src/scripts/try-capture.ts",
+    "build:assets": "node -e \"require('node:fs').cpSync('src/board/assets/house-default.svg', 'dist/board/assets/house-default.svg')\"",
+    "build:house": "tsx scripts/build-house-svg.ts",
+    "check-claude-schemas": "tsx src/scripts/check-claude-schemas.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.12.0",
+    "@hono/node-server": "^2.1.11",
+    "@napi-rs/canvas": "^1.2.1",
+    "google-auth-library": "^11.3.4",
+    "hono": "^4.6.0",
+    "pdfjs-dist": "^6.5.438",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@testing-library/preact": "^3.2.6",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^22.0.0",
+    "@types/qrcode": "^1.5.6",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.0.1",
+    "preact": "^11.2.0",
+    "qrcode": "^1.5.4",
+    "tsx": "^4.19.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.1"
+  }
+}

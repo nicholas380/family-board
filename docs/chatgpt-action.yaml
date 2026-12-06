@@ -1,0 +1,136 @@
+# The Family Board Custom GPT's Action (#183). Paste this into the GPT's
+# Actions editor ("Import from URL" won't work: the service isn't public).
+#
+# Before pasting:
+# - Replace the server URL with the Cloud Run service URL.
+# Then, in the Action's Authentication: API Key, Auth Type "Bearer", and the
+# person's own Family Board voice token (one of VOICE_TOKENS). Never a Google
+# or Todoist credential.
+openapi: 3.1.0
+info:
+  title: Family Board
+  version: 1.0.0
+  description: >-
+    Adds what a family member says or pastes to the Family Board: tasks,
+    calendar events and Shopping items. Family Board decides what to add,
+    using the family's own rules.
+servers:
+  - url: https://YOUR-SERVICE-URL
+paths:
+  /chat:
+    post:
+      operationId: addToFamilyBoard
+      summary: Add a brain dump to the Family Board
+      description: >-
+        Send the person's words, and anything they pasted (emails, messages),
+        exactly as given, in one call of up to 10,000 characters. Split longer
+        text into several calls. Don't rewrite, summarise or add to it: Family
+        Board works out the tasks and events itself. Then read `summary` back to
+        the person word for word, and use `items` to confirm what was added.
+      # A person's own words going to their own board. ChatGPT still asks
+      # before the first call and offers "Always allow".
+      x-openai-isConsequential: false
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text]
+              additionalProperties: false
+              properties:
+                text:
+                  type: string
+                  minLength: 1
+                  maxLength: 10000
+                  description: The person's words and anything they pasted, as given.
+      responses:
+        "200":
+          description: What was saved, or that it's still being sorted.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Result"
+        "400":
+          description: The text was missing, empty or too long. Read `summary` to the person.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: The token wasn't recognised. Read `summary` to the person.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Too many requests. Read `summary` to the person and don't retry straight away.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Something went wrong. Read `summary` to the person.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Family Board isn't set up. Read `summary` to the person.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      security:
+        - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    Result:
+      type: object
+      required: [summary, status, items]
+      properties:
+        summary:
+          type: string
+          description: Read this to the person word for word.
+        status:
+          type: string
+          enum: [saved, still-sorting, not-saved]
+          description: >-
+            saved: `items` lists what was added. still-sorting: it's a lot, so
+            it's finishing in the background; it'll be on the board and in the
+            Inbox in a minute or two, so don't send it again. not-saved: nothing
+            was added; `summary` says what to do.
+        items:
+          type: array
+          description: Each thing added. Empty while it's still sorting.
+          items:
+            type: object
+            required: [title, type, where, date, needsChecking]
+            properties:
+              title:
+                type: string
+              type:
+                type: string
+                enum: [task, event]
+              where:
+                type: string
+                description: A task's list (Admin, Home, Kids or Shopping), or Calendar for an event.
+              date:
+                type: [string, "null"]
+                description: YYYY-MM-DD. A task's due date or an event's day; null if none.
+              needsChecking:
+                type: boolean
+                description: True if it's a guess someone should check on the board.
+    Error:
+      type: object
+      required: [error, summary]
+      properties:
+        error:
+          type: string
+        summary:
+          type: string
+          description: Read this to the person.
