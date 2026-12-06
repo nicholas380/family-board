@@ -73,6 +73,22 @@ Family details never go in the code. Who's who, schools, lead times and notes ab
 | **For the email job** | Google Workspace (it reads mail by domain-wide delegation, which a plain Gmail account can't do) |
 | **Optional** | iPhones (Siri and the Share menu), Echos (Alexa), a ChatGPT or Claude account, and a tablet or touchscreen for the wall |
 
+## Using it yourself
+
+This repository is archived, so you can't open issues or pull requests here, but you can copy it. Make your own **private** copy: once it's running, your copy will hold your settings and your deployment trigger, and a GitHub fork of a public repository is always public.
+
+```bash
+git clone https://github.com/nicholas380/family-board.git my-family-board
+cd my-family-board
+gh repo create my-family-board --private --source . --push
+```
+
+Or, on github.com: **+** → **Import repository**, paste this repository's URL, and choose **Private**.
+
+Then work on your copy as your own project. Setting it up (below) connects Cloud Build to your repository, so every push to its `main` deploys your board. Nothing comes back here, and nothing here will change under you.
+
+If you only want to read the code or try it locally, a plain `git clone` (or the **Fork** button) is enough.
+
 ## Setting it up
 
 > **The setup guide hasn't been followed from scratch.** It was put together from the docs of a board that was built up a piece at a time. Expect a gap or two.
