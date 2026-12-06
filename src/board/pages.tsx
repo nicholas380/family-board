@@ -221,7 +221,7 @@ export function ScreenPage(props: { name: string; browser: BrowserInfo; userAgen
                 ? "Can't tell from this browser."
                 : b.modern
                   ? `Yes: Chrome ${b.chromeMajor} is ${BOARD_CHROME_FLOOR} or later, which the board's islands are built for.`
-                  : `No: Chrome ${b.chromeMajor} is older than ${BOARD_CHROME_FLOOR}, which the board's islands are built for. The plain board still works. On the Elo, open the board in Fully Kiosk Browser, not the Chrome app.`}
+                  : `No: Chrome ${b.chromeMajor} is older than ${BOARD_CHROME_FLOOR}, which the board's islands are built for. The plain board still works. If this screen has a kiosk app such as Fully Kiosk Browser, open the board there, not in the Chrome app.`}
             </td>
           </tr>
         </tbody>

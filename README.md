@@ -73,6 +73,19 @@ Family details never go in the code. Who's who, schools, lead times and notes ab
 | **For the email job** | Google Workspace (it reads mail by domain-wide delegation, which a plain Gmail account can't do) |
 | **Optional** | iPhones (Siri and the Share menu), Echos (Alexa), a ChatGPT or Claude account, and a tablet or touchscreen for the wall |
 
+## About the Elo
+
+The code, comments and tests often mention "the Elo". That's the wall screen this board was built on: an **Elo I-Series 3.0**, a commercial Android touchscreen (Android 8.1), mounted in the kitchen in portrait, 1080 px wide. It runs the board full-screen in **Fully Kiosk Browser**, whose engine is the screen's Android WebView, Chrome 138.
+
+That one screen explains several choices you'll see:
+
+- **Chrome 138 is the floor.** It's the last Chrome for Android 8, so the board's scripts are built for it and nothing newer is used without a fallback.
+- **Layouts are sized for 1080 px wide, portrait.**
+- **PDFs are drawn as pictures,** because that WebView can't show a PDF inline.
+- **Every page also works without JavaScript,** so an older or reset browser still gets a working board.
+
+You don't need an Elo. Any tablet or touchscreen with a reasonably modern browser will do, and a kiosk app keeps it on the board. Open `/board/screen` on your screen to see what browser it has, and see "Things you'll need to change" below.
+
 ## Using it yourself
 
 This repository is archived, so you can't open issues or pull requests here, but you can copy it. Make your own **private** copy: once it's running, your copy will hold your settings and your deployment trigger, and a GitHub fork of a public repository is always public.

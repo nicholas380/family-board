@@ -37,9 +37,9 @@ In Microsoft Authenticator, tap **+** → **Other account** → **Scan a QR code
 
 Anyone who should be able to pair or manage screens can scan the same code into their own phone. To stop someone, make a new secret (step 1 again) and re-scan it on the phones that should keep access.
 
-## 4. Pair the Elo
+## 4. Pair the wall screen
 
-1. On the Elo, open `https://SERVICE-URL/board`. It goes to the pairing page.
+1. On the wall screen, open `https://SERVICE-URL/board`. It goes to the pairing page.
 2. Check the name (it defaults to **Kitchen**). To change it, type a new name and tap **OK**.
 3. Type the code from the authenticator app on the on-screen number pad. At the sixth digit it signs in and shows the board.
 
